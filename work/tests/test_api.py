@@ -3,12 +3,17 @@ import os
 import shutil
 import sys
 import types
+from datetime import datetime
 
 import pytest
 
 pytest.importorskip("flask")
 pytest.importorskip("dotenv")
 pymongo = pytest.importorskip("pymongo")
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import pattrn
 
 API_PATH = os.path.join(os.path.dirname(__file__), "..", "api.py")
 
@@ -40,3 +45,25 @@ def test_env_file_is_read_before_connecting(tmp_path, monkeypatch):
     load_api(str(tmp_path / "api.py"), monkeypatch)
 
     assert uris == ["mongodb://from-env-file"]
+
+
+def test_extraction_date_is_taken_when_the_ticket_is_saved(monkeypatch):
+    saved = []
+    monkeypatch.setattr(os, "environ", os.environ.copy())
+    os.environ["MONGO_URI"] = "mongodb://localhost"
+    api = load_api(API_PATH, monkeypatch)
+    ticket = pattrn.tickt("Aziza", 0.8, [], "25/11/2026", "14:02", 3)
+    api.ocr.traitement = lambda url: ticket
+    api.ocrutlis.autocorrect = lambda products: products
+    api.T = types.SimpleNamespace(insert_one=saved.append)
+
+    class FakeDatetime:
+        @staticmethod
+        def now():
+            return datetime(2030, 1, 2, 3, 4, 5)
+
+    monkeypatch.setattr(api, "datetime", FakeDatetime)
+
+    api.app.test_client().post("/do", data={"url": "https://example.com/receipt.jpg"})
+
+    assert saved[0]["extractiondate"] == "01/02/2030, 03:04:05"

@@ -11,7 +11,6 @@ from dotenv import load_dotenv
 # must run before any setting is read from the environment
 load_dotenv()
 
-now = datetime.now()
 app = flask.Flask(__name__)
 app.config["DEBUG"] = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
 dictionnary = {}
@@ -53,7 +52,7 @@ def home():
                           "time": resultTraitement.time,
                           "ticket_image_url": p,
                           "userobj": userobj,
-                          "extractiondate": now.strftime("%m/%d/%Y, %H:%M:%S")})
+                          "extractiondate": datetime.now().strftime("%m/%d/%Y, %H:%M:%S")})
 
             print("insert success")
         except Exception as e:
