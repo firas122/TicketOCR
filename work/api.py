@@ -6,6 +6,10 @@ import ocr
 from flask import request
 import ocrutlis
 from datetime import datetime
+from dotenv import load_dotenv
+
+# must run before any setting is read from the environment
+load_dotenv()
 
 now = datetime.now()
 app = flask.Flask(__name__)
