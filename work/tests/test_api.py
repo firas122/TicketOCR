@@ -67,3 +67,15 @@ def test_extraction_date_is_taken_when_the_ticket_is_saved(monkeypatch):
     api.app.test_client().post("/do", data={"url": "https://example.com/receipt.jpg"})
 
     assert saved[0]["extractiondate"] == "01/02/2030, 03:04:05"
+
+
+@pytest.mark.parametrize("form", [{}, {"url": ""}])
+def test_post_without_image_url_is_rejected(form, monkeypatch):
+    monkeypatch.setattr(os, "environ", os.environ.copy())
+    os.environ["MONGO_URI"] = "mongodb://localhost"
+    api = load_api(API_PATH, monkeypatch)
+
+    response = api.app.test_client().post("/do", data=form)
+
+    assert response.status_code == 400
+    assert response.get_json() == {"E0011": "missing ticket image url"}

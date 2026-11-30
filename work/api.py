@@ -26,6 +26,8 @@ except Exception as e:
 def home():
     if request.method == 'POST':
         p = request.form.get('url')
+        if not p:
+            return {"E0011": "missing ticket image url"}, 400
         user_nom = request.form.get('user_nom')
         user_prenom = request.form.get('user_prenom')
         user_email = request.form.get('user_email')
