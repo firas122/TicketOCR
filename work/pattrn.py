@@ -383,7 +383,7 @@ def pattrcitymarket(x):
         name = re.search(r'\d{1,3}\s[a-zA -Z\d{2,4}ÉÈÊ\W\sÀÁÂÄOEÚÙ]*\d{1,3}[.,\W]*\d{3}', prod[i])
         if name:
 
-            s = re.split(r'\s', name[0], 1)
+            s = re.split(r'\s', name[0], maxsplit=1)
             print('Quantity : ', s[0])
             try:
                 q = int(s[0])
