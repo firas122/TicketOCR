@@ -21,6 +21,9 @@ def autocorrect(tup):
     for i in range(a):
         p.append(products[i]["name"])
         print(p[i])
+    # nothing to match against until the catalogue has been filled
+    if not p:
+        return tup
     for i in range(len(tup)):
         highest = process.extractOne(tup[i]['pname'], p)
         print(tup[i]['pname'])
