@@ -27,6 +27,9 @@ class tickt:
 
 def pattrIdeal(x):
     prod = []
+    total = None
+    d = ''
+    tim = ''
     for line in x.splitlines():
         searchObj = re.match(r'\d[a-zA-Z\d{2,4}ÉÈÊ\W\sÀÁÂÄOEÚÙ-]*\d[,.]+\d{3}\s\d[,.]+\d{3}', line)
         if searchObj:
@@ -35,8 +38,9 @@ def pattrIdeal(x):
             if re.search(r'TOTAL', line):
                 # print('********************************')
                 # print('************* total ************* ')
-                total = re.findall(r"\d+[,\.]\d+", line)
-                #print(total)
+                found = re.findall(r"\d+[,\.]\d+", line)
+                if found:
+                    total = float(found[-1].replace(',', '.'))
                 # print('********************************\n\n ')
 
             if re.search(r'[0-9][0-9]:[0-9][0-9]', line):
@@ -54,30 +58,20 @@ def pattrIdeal(x):
     # print('*********** products ****************')
     # print(prod)
     tup = []
-    for i in range(len(prod)):
-        name = re.search(r'\d+(.*?)\d[,\.]\d{3}', prod[i])
+    for line in prod:
+        name = re.search(r'\d+(.*?)\d[,\.]\d{3}', line)
         if name:
-            # print('product name : ', name[1])
-            s = re.split(r'\s', prod[i])
-            # print('Quantity : ', s[0])
+            s = re.split(r'\s', line)
             try:
                 q = int(s[0])
-            except:
-                q = s[0]
-
-            # print('unit price : ', s[len(s)-2])
-            upri = s[len(s)-2]
-            try:
-                upri = float(upri)
-            except:
-                upri = upri
-            upri = float(upri.replace(',', '.'))
-            # print(upri)
-            tup.append([['name:', name[1]], ['quantity', s[0]], ['unit price', upri], ['total price', q*upri]])
-            # print('********************************\n\n ')
-    p = tickt('Ideal', 0, tup, d+' '+tim, 0)
-    # print('\n\n**************tsssssst****************** ')
-    # print('name of store :', p.name, '\ntotal : ', p.total, '\nprods : ', p.tup, '\ndatim: ', p.datim)
+            except ValueError:
+                q = 0
+            upri = float(s[-2].replace(',', '.'))
+            l = prodline(name[1].strip(), q, upri, q * upri)
+            tup.append(json.loads(json.dumps(l, cls=prodlineEncoder)))
+    if total is None:
+        total = sum(item['ptotal'] for item in tup)
+    p = tickt('Ideal', total, tup, d, tim, 5)
     return p
 
 def pattrMonoprix(x):
