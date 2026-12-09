@@ -13,14 +13,10 @@ heightImg = 740
 
 
 def autocorrect(tup):
-    p = []
     client = pymongo.MongoClient(os.environ["MONGO_URI"])
     db = client.pfe
-    products = db.products.find({}, {"_id": 1, "name": 1})
-    a = db.products.count_documents({})
-    for i in range(a):
-        p.append(products[i]["name"])
-        print(p[i])
+    # one pass over the cursor instead of indexing it (each index is a new query)
+    p = [product["name"] for product in db.products.find({}, {"_id": 1, "name": 1})]
     # nothing to match against until the catalogue has been filled
     if not p:
         return tup
