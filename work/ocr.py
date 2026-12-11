@@ -104,4 +104,10 @@ def traitement(path):
         candidates = {'r1': r1, 'r2': r2, 'r3': r3, 'r4': r4}
         r = max(candidates.values(), key=lambda c: len(c.tup))
 
+    if any(re.search(r'IDEAL', x) for x in (x1, x2, x3, x4, x6)):
+
+        print('------------------------- IDEAL -----------------------')
+        candidates = [pattrn.pattrIdeal(x) for x in (x1, x2, x3, x4, x6)]
+        r = max(candidates, key=lambda c: len(c.tup))
+
     return r

@@ -1,6 +1,6 @@
 # TicketOCR
 
-A Flask API that scans a retail receipt (given as an image URL), runs it through OpenCV pre-processing + Tesseract/Nanonets OCR, and returns a structured JSON breakdown of the purchase (store, date, time, total, and line items) using retailer-specific regex parsers (currently Monoprix, Carrefour, Aziza, and City Market receipt formats).
+A Flask API that scans a retail receipt (given as an image URL), runs it through OpenCV pre-processing + Tesseract/Nanonets OCR, and returns a structured JSON breakdown of the purchase (store, date, time, total, and line items) using retailer-specific regex parsers (currently Monoprix, Carrefour, Aziza, City Market and Ideal receipt formats).
 
 ## How it works
 
