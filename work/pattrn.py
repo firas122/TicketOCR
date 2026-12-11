@@ -374,7 +374,7 @@ def pattrcitymarket(x):
                 # print(line)
     tup = []
     for i in range(len(prod)):
-        name = re.search(r'\d{1,3}\s[a-zA -Z\d{2,4}ÉÈÊ\W\sÀÁÂÄOEÚÙ]*\d{1,3}[.,\W]*\d{3}', prod[i])
+        name = re.search(r'\d{1,3}\s[a-zA-Z\d{2,4}ÉÈÊ\W\sÀÁÂÄOEÚÙ]*\d{1,3}[.,\W]*\d{3}', prod[i])
         if name:
 
             s = re.split(r'\s', name[0], maxsplit=1)
